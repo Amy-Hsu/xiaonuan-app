@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-Hant" data-size="large">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小暖陪伴</title>
+<meta name="description" content="陪長輩聊天、講笑話、講故事、動腦筋、記三餐的小幫手">
+<meta name="theme-color" content="#C2410C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小暖">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="back" id="backBtn" hidden data-en="‹ Home">‹ 回首頁</button>
+  <h1 id="viewTitle">小暖陪伴</h1>
+  <button class="net" id="netBadge" type="button">在線</button>
+</header>
+
+<main>
+  <!-- 首頁 Home -->
+  <section id="view-home" class="view">
+    <div class="hello">
+      <div class="greet" id="greet">您好！</div>
+      <div class="clock" id="clock">--:--</div>
+      <div class="date" id="date"></div>
+      <div class="wx-mini" id="wxMini"></div>
+    </div>
+    <button class="card daily" id="dailyQ" type="button">
+      <span class="tag" data-en="Question of the day">今日一問</span>
+      <span class="daily-q" id="dailyQText"></span>
+      <span class="hint" data-en="Tap here to chat with Xiao Nuan ›">點這裡，跟小暖聊聊 ›</span>
+    </button>
+    <button class="card voice-card" id="homeVoice" type="button" hidden></button>
+    <a class="card today-rem" id="homeRem" href="#/remind" hidden></a>
+    <nav class="grid">
+      <a class="tile t-chat" href="#/chat"><span class="ic">💬</span><span data-en="Chat">聊聊天</span></a>
+      <a class="tile t-joke" href="#/joke"><span class="ic">😄</span><span data-en="Jokes">講笑話</span></a>
+      <a class="tile t-quiz" href="#/quiz"><span class="ic">🧠</span><span data-en="Brain games">動動腦</span></a>
+      <a class="tile t-story" href="#/story"><span class="ic">📖</span><span data-en="Stories">聽故事</span></a>
+      <a class="tile t-meal" href="#/meals"><span class="ic">🍚</span><span data-en="Meals">記三餐</span></a>
+      <a class="tile t-wx" href="#/weather"><span class="ic">⛅</span><span data-en="Weather">看天氣</span></a>
+      <a class="tile t-news" href="#/news"><span class="ic">📰</span><span data-en="News">聽新聞</span></a>
+      <a class="tile t-music" href="#/music"><span class="ic">🎵</span><span data-en="Music">聽音樂</span></a>
+      <a class="tile t-remind" href="#/remind"><span class="ic">⏰</span><span data-en="Reminders">提醒</span></a>
+      <a class="tile t-voice" href="#/voices"><span class="ic">🎙️</span><span data-en="Family voices">家人的聲音</span></a>
+    </nav>
+    <a class="sos-btn" href="#/sos" data-en="🆘 Emergency help">🆘 緊急求助</a>
+    <button class="btn wide" id="installBtn" hidden type="button" data-en="📲 Install on this phone">📲 安裝到手機桌面</button>
+    <div class="home-links">
+      <a class="settings-link" href="#/settings" data-en="⚙️ Settings (for family)">⚙️ 設定（請家人幫忙）</a>
+      <button class="lang-toggle" id="langToggle" type="button">🌐 中文 / English</button>
+    </div>
+  </section>
+
+  <!-- 聊天 Chat -->
+  <section id="view-chat" class="view" hidden>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chat-bottom">
+      <div class="chips" id="chips">
+        <button type="button" data-say="給我講個笑話" data-say-en="Tell me a joke" data-en="A joke">講個笑話</button>
+        <button type="button" data-say="今天天氣怎麼樣？" data-say-en="What's the weather like today?" data-en="Weather">今天天氣</button>
+        <button type="button" data-say="考考我" data-say-en="Quiz me" data-en="Quiz me">考考我</button>
+        <button type="button" data-fill="我今天早飯吃了" data-fill-en="For breakfast today I had " data-en="I ate…">我吃了…</button>
+      </div>
+      <form class="composer" id="composer">
+        <textarea id="chatInput" rows="1" placeholder="在這裡打字，或點下面的話筒說話" data-en-ph="Type here, or tap the microphone below"></textarea>
+        <button type="submit" class="btn primary send" data-en="Send">傳送</button>
+      </form>
+      <button type="button" class="mic-big" id="micBtn" data-en="🎤 Tap to talk">🎤 點我說話</button>
+    </div>
+  </section>
+
+  <!-- 笑話 Jokes -->
+  <section id="view-joke" class="view" hidden>
+    <div class="card big-text joke" id="jokeText"></div>
+    <div class="row">
+      <button class="btn primary" id="jokeNext" type="button" data-en="😄 Another one">😄 再來一個</button>
+      <button class="btn" id="jokeRepeat" type="button" data-en="🔊 Hear it again">🔊 再聽一遍</button>
+    </div>
+  </section>
+
+  <!-- 動動腦 Brain games -->
+  <section id="view-quiz" class="view" hidden>
+    <div class="quiz-top">
+      <div class="score"><span data-en="Correct today:">今天答對</span> <b id="qScore">0</b> <span id="qStars"></span></div>
+      <label class="sel"><span data-en="Type:">題目：</span>
+        <select id="qType">
+          <option value="mix" data-en="A bit of everything">樣樣都來</option>
+          <option value="math" data-en="Arithmetic">算一算</option>
+          <option value="riddle" data-en="Riddles">猜謎語</option>
+          <option value="brain" data-en="Brain teasers">腦筋急轉彎</option>
+          <option value="poem" data-en="Did you know">古詩和常識</option>
+          <option value="memory" data-en="Memory">記憶力</option>
+        </select>
+      </label>
+    </div>
+    <div class="card center" id="qStart">
+      <p class="big-text" data-en="Get it right and Xiao Nuan tells you a joke!">答對了，小暖就講個笑話給您聽！</p>
+      <p class="muted" id="qRule"></p>
+      <button class="btn primary huge" id="qGo" type="button" data-en="Start">開始答題</button>
+    </div>
+    <div id="qBox" hidden>
+      <div class="q-head">
+        <span class="q-kind" id="qKind"></span>
+        <div class="timer" id="qTimer"><span id="qTimeNum">10</span></div>
+      </div>
+      <div class="card big-text q-text" id="qText"></div>
+      <div class="mem" id="qMem" hidden></div>
+      <button class="btn wide" id="qMemReady" type="button" hidden data-en="I've got them, quiz me ›">記住了，開始考我 ›</button>
+      <div class="opts" id="qOpts"></div>
+      <div class="card result" id="qResult" hidden></div>
+      <div class="row" id="qNextRow" hidden>
+        <button class="btn primary" id="qNext" type="button" data-en="Next ›">下一題 ›</button>
+        <button class="btn" id="qRepeat" type="button" data-en="🔊 Hear it again">🔊 再聽一遍</button>
+      </div>
+      <button class="link-btn" id="qReread" type="button" data-en="🔊 Read the question again">🔊 再讀一遍題目</button>
+    </div>
+    <div class="burst" id="burst" aria-hidden="true"></div>
+  </section>
+
+  <!-- 故事 Stories -->
+  <section id="view-story" class="view" hidden>
+    <div id="storyListBox">
+      <div class="list" id="storyList"></div>
+      <button class="btn wide" id="storyNew" type="button" data-en="✨ Ask Xiao Nuan for a new story (needs internet)">✨ 讓小暖編個新故事（要網路）</button>
+    </div>
+    <div id="storyReader" hidden>
+      <h2 class="story-title" id="storyTitle"></h2>
+      <div class="card big-text story" id="storyText"></div>
+      <div class="card ask" id="storyAsk"></div>
+      <div class="row">
+        <button class="btn primary" id="storyTalk" type="button" data-en="💬 Talk about it">💬 跟小暖聊聊</button>
+        <button class="btn" id="storyRepeat" type="button" data-en="🔊 Hear it again">🔊 再聽一遍</button>
+      </div>
+      <a class="btn wide" href="#/story" data-en="📚 Pick another story">📚 換一個故事</a>
+    </div>
+  </section>
+
+  <!-- 三餐 Meals -->
+  <section id="view-meals" class="view" hidden>
+    <p class="muted center" id="mealsDate"></p>
+    <div id="mealCards"></div>
+    <div class="card recall" id="mealRecall" hidden></div>
+    <h2 class="sub" data-en="What you ate recently">最近幾天吃了什麼</h2>
+    <div id="mealHistory"></div>
+  </section>
+
+  <!-- 天氣 Weather -->
+  <section id="view-weather" class="view" hidden>
+    <div class="card wx" id="wxBox"></div>
+    <div class="row">
+      <button class="btn primary" id="wxSpeak" type="button" data-en="🔊 Read it to me">🔊 讀給我聽</button>
+      <button class="btn" id="wxRefresh" type="button" data-en="🔄 Refresh">🔄 重新整理</button>
+    </div>
+    <p class="muted center" id="wxNote"></p>
+  </section>
+
+  <!-- 新聞 News -->
+  <section id="view-news" class="view" hidden>
+    <p class="muted center" id="newsNote"></p>
+    <div id="newsList"></div>
+    <div class="row">
+      <button class="btn primary" id="newsGet" type="button" data-en="📰 Get today's news">📰 看今天的新聞</button>
+      <button class="btn" id="newsSpeak" type="button" data-en="🔊 Read all of it">🔊 全部讀一遍</button>
+    </div>
+  </section>
+
+  <!-- 音樂 Music -->
+  <section id="view-music" class="view" hidden>
+    <div class="card now" id="nowPlaying"></div>
+    <div class="row player-row">
+      <button class="btn round" id="mPrev" type="button" aria-label="上一首 Previous">⏮</button>
+      <button class="btn round primary" id="mPlay" type="button" aria-label="播放 Play">▶</button>
+      <button class="btn round" id="mNext" type="button" aria-label="下一首 Next">⏭</button>
+    </div>
+    <h2 class="sub" data-en="My music">我的音樂</h2>
+    <div class="list" id="trackList"></div>
+    <label class="btn wide" for="mAdd" data-en="➕ Add music from this phone">➕ 加入音樂（從手機裡選歌）</label>
+    <input type="file" id="mAdd" accept="audio/*" multiple hidden>
+    <p class="muted" data-en="Add songs, opera or audiobooks (mp3 etc.) from the phone. Once added, they play without internet.">可以把手機裡的歌、戲曲、評書（mp3 等）加進來，加好以後沒有網路也能聽。</p>
+    <h2 class="sub" data-en="Built-in tunes">內建小曲</h2>
+    <div class="list" id="tuneList"></div>
+    <audio id="player" preload="none"></audio>
+  </section>
+
+  <!-- 提醒 Reminders -->
+  <section id="view-remind" class="view" hidden>
+    <p class="muted center" id="remDate"></p>
+    <div class="list" id="remList"></div>
+    <h2 class="sub" data-en="Add a reminder">加一個提醒</h2>
+    <div class="presets" id="remPresets"></div>
+    <a class="btn wide" id="remIcs" href="#" data-en="📅 Add to the phone's calendar (rings even when the app is closed)">📅 加到手機行事曆（App 關著也會響）</a>
+    <p class="muted" data-en="Xiao Nuan can only pop up reminders while the app is open. For alarms that always ring, also add them to the phone's calendar with the button above, or set an alarm in the phone's Clock app.">小暖只有在 App 打開的時候才會跳出提醒。想要一定準時響，請用上面的按鈕加到手機行事曆，或在手機的「時鐘」App 設鬧鐘。</p>
+  </section>
+
+  <!-- 家人的聲音 Family voices -->
+  <section id="view-voices" class="view" hidden>
+    <div class="list" id="voiceMsgs"></div>
+    <details class="aid" id="recBox">
+      <summary><span>🎙️</span><span data-en="Record a new one (for family)">錄一段新的（家人用）</span></summary>
+      <div class="body rec-form">
+        <p class="muted" data-en="Record in Hakka, Taiwanese or any dialect. Recordings stay on this phone. You can also record on your own phone, send the file over (LINE etc.), save it, and add it with the folder button.">可以用客家話、台語或任何方言錄，錄音只存在這支手機裡。也可以在自己的手機錄好，用 LINE 等傳過來、存到手機，再用下面的資料夾按鈕加進來。</p>
+        <label class="field"><span data-en="When to play it">什麼時候播</span><select id="clipUse"></select></label>
+        <label class="field" id="clipRemWrap" hidden><span data-en="Which reminder">哪一個提醒</span><select id="clipRem"></select></label>
+        <label class="field"><span data-en="Name (who and what)">名字（誰說的、說什麼）</span><input id="clipName" maxlength="40" placeholder="比如：阿妹講早安（客家話）" data-en-ph="e.g. Amy says good morning (Hakka)"></label>
+        <button class="mic-big" id="recBtn" type="button">🔴 按一下開始錄音</button>
+        <div class="row" id="recActions" hidden>
+          <button class="btn" id="recPlay" type="button" data-en="▶ Listen">▶ 試聽</button>
+          <button class="btn primary" id="recSave" type="button" data-en="💾 Save">💾 儲存</button>
+        </div>
+        <label class="btn wide" for="clipFile" data-en="📁 Choose a recording from this phone">📁 從手機選錄音檔</label>
+        <input type="file" id="clipFile" accept="audio/*" hidden>
+      </div>
+    </details>
+    <h2 class="sub" data-en="All recordings">全部的錄音</h2>
+    <div class="list" id="clipList"></div>
+  </section>
+
+  <!-- 緊急求助 Emergency -->
+  <section id="view-sos" class="view" hidden>
+    <div id="sosCalls"></div>
+    <div class="card address" id="sosAddress" hidden></div>
+    <div class="card">
+      <h2 class="sub" data-en="When you call, say:">打電話時要說：</h2>
+      <ol class="tips" id="sosTips"></ol>
+    </div>
+    <div id="sosAid"></div>
+    <h2 class="sub" data-en="Emergency numbers">緊急電話</h2>
+    <div id="sosNumbers"></div>
+    <p class="muted" id="sosDisclaimer"></p>
+  </section>
+
+  <!-- 設定 Settings -->
+  <section id="view-settings" class="view" hidden>
+    <form id="setForm" class="settings">
+      <fieldset>
+        <legend>語言 Language</legend>
+        <label>畫面語言 / App language
+          <select name="lang"><option value="zh">繁體中文</option><option value="en">English</option></select></label>
+      </fieldset>
+      <fieldset>
+        <legend data-en="Name and voice">稱呼和聲音</legend>
+        <label><span data-en="What Xiao Nuan calls them">小暖怎麼稱呼長輩</span><input name="callName" placeholder="比如：奶奶、媽媽、爸爸" data-en-ph="e.g. Grandma, Mom, Dad"></label>
+        <label><span data-en="Text size">字體大小</span>
+          <select name="fontSize"><option value="large" data-en="Large">大</option><option value="xl" data-en="Extra large">特大</option></select></label>
+        <label><span data-en="Reading speed">朗讀速度</span>
+          <select name="rate"><option value="0.75" data-en="Slow">慢</option><option value="0.9" data-en="A little slow">稍慢</option><option value="1" data-en="Normal">正常</option></select></label>
+        <label><span data-en="Chinese voice (speaking and listening)">中文說話和聽寫的口音</span>
+          <select name="voiceZh"><option value="zh-TW">國語（台灣）</option><option value="zh-HK">粵語（香港）</option><option value="zh-CN">普通話（大陸）</option></select></label>
+        <label class="check"><input type="checkbox" name="autoSpeak"> <span data-en="Read replies aloud automatically">自動把回覆讀出來</span></label>
+        <button class="btn" type="button" id="testVoice" data-en="🔊 Test the voice">🔊 試聽聲音</button>
+      </fieldset>
+      <fieldset>
+        <legend data-en="Weather">天氣</legend>
+        <label><span data-en="City (Chinese or English)">所在城市（中文或英文都可以）</span><input name="city" placeholder="比如：台北、Columbus" data-en-ph="e.g. Taipei, Columbus"></label>
+        <button class="btn" type="button" id="useGps" data-en="📍 Use phone location">📍 用手機定位</button>
+        <p class="muted" id="placeNote"></p>
+        <label><span data-en="Temperature unit">溫度單位</span>
+          <select name="tempUnit"><option value="C" data-en="Celsius °C">攝氏 °C</option><option value="F" data-en="Fahrenheit °F">華氏 °F</option></select></label>
+      </fieldset>
+      <fieldset>
+        <legend data-en="Brain games">動動腦</legend>
+        <label><span data-en="Time per question">每題答題時間</span>
+          <select name="quizSeconds"><option value="10" data-en="10 seconds">10 秒</option><option value="20" data-en="20 seconds">20 秒</option><option value="30" data-en="30 seconds">30 秒</option><option value="0" data-en="No time limit">不限時</option></select></label>
+        <label><span data-en="Difficulty">難度</span>
+          <select name="mathLevel"><option value="easy" data-en="Easy">簡單</option><option value="normal" data-en="Normal">普通</option><option value="hard" data-en="Challenging">有挑戰</option></select></label>
+      </fieldset>
+      <fieldset>
+        <legend data-en="Family and emergency">家人和急救</legend>
+        <label><span data-en="Family member's name">家人稱呼</span><input name="familyName" placeholder="比如：兒子、女兒、小明" data-en-ph="e.g. son, daughter, Amy"></label>
+        <label><span data-en="Family phone number">家人電話</span><input name="familyPhone" type="tel" placeholder="比如：+1 614 555 0100" data-en-ph="e.g. +1 614 555 0100"></label>
+        <label><span data-en="Emergency number">急救電話</span>
+          <select name="emergency"><option value="119" data-en="119 (Taiwan)">119（台灣）</option><option value="999" data-en="999 (Hong Kong)">999（香港）</option><option value="120" data-en="120 (Mainland China)">120（中國大陸）</option><option value="911" data-en="911 (USA, Canada)">911（美國、加拿大）</option></select></label>
+        <label><span data-en="Home address (shown on the emergency page to read out when calling)">家裡地址（會顯示在緊急求助頁，打電話時照著念）</span><input name="address" placeholder="比如：台北市中山區○○路○號○樓" data-en-ph="e.g. 123 Main St, Apt 4, Columbus, OH"></label>
+      </fieldset>
+      <fieldset>
+        <legend data-en="Smart chat and news (needs internet)">聰明聊天和新聞（要網路）</legend>
+        <p class="muted" data-en="With a Claude API key, Xiao Nuan can chat freely and read the latest news. Without one, jokes, stories, brain games, meals, weather and music still work.">填上 Claude API 金鑰後，小暖就能自由聊天、講最新新聞。不填也能用笑話、故事、答題、三餐、天氣和音樂。</p>
+        <label><span data-en="Claude API key">Claude API 金鑰</span><input name="apiKey" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
+        <label><span data-en="Model">模型</span>
+          <select name="model"><option value="claude-opus-5-5" data-en="Claude Opus 5.5 (default)">Claude Opus 5.5（預設）</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-haiku-5-5" data-en="Claude Haiku 5.5 (cheapest)">Claude Haiku 5.5（最省錢）</option></select></label>
+        <label><span data-en="News interests">新聞想聽哪方面</span><input name="newsPref" placeholder="比如：台灣和美國的大事、健康養生" data-en-ph="e.g. Taiwan and US headlines, health"></label>
+      </fieldset>
+      <button class="btn primary wide" type="submit" data-en="💾 Save settings">💾 儲存設定</button>
+      <button class="btn wide" type="button" id="clearChat" data-en="🧹 Clear chat history">🧹 清除聊天紀錄</button>
+    </form>
+    <div class="card help">
+      <h2 class="sub" data-en="How to put it on the home screen">怎樣裝到手機桌面</h2>
+      <p data-en="<b>iPhone:</b> open this page in Safari → tap the Share button → choose “Add to Home Screen”."><b>iPhone：</b>用 Safari 打開這個網頁 → 點下面的「分享」按鈕 → 選「加入主畫面」。</p>
+      <p data-en="<b>Android:</b> open this page in Chrome → tap “⋮” at the top right → choose “Install app” or “Add to Home screen”."><b>Android 手機：</b>用 Chrome 打開這個網頁 → 點右上角「⋮」 → 選「安裝應用程式」或「加到主畫面」。</p>
+      <p data-en="After installing, open it once while online. After that it also works without internet.">裝好以後，第一次請連著網路打開一次，以後沒有網路也能用。</p>
+    </div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-box">
+    <h2 id="sheetTitle"></h2>
+    <textarea id="sheetInput" rows="3"></textarea>
+    <button class="mic-big" id="sheetMic" type="button" data-en="🎤 Tap to talk">🎤 點我說話</button>
+    <div class="row">
+      <button class="btn primary" id="sheetSave" type="button" data-en="Save">儲存</button>
+      <button class="btn" id="sheetCancel" type="button" data-en="Cancel">取消</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="remEdit" hidden>
+  <div class="sheet-box">
+    <h2 id="remEditTitle"></h2>
+    <label class="field"><span data-en="Time">時間</span><input type="time" id="remTime" value="08:00"></label>
+    <label class="field"><span data-en="What to do">要做什麼</span><input id="remLabel" maxlength="30"></label>
+    <label class="field"><span data-en="Note (optional)">備註（可以不填）</span><input id="remNote" maxlength="60" placeholder="比如：血壓藥一顆" data-en-ph="e.g. one blood-pressure pill"></label>
+    <div class="row">
+      <button class="btn primary" id="remSave" type="button" data-en="Save">儲存</button>
+      <button class="btn" id="remCancel" type="button" data-en="Cancel">取消</button>
+    </div>
+    <button class="link-btn" id="remDelete" type="button" data-en="🗑️ Delete this reminder">🗑️ 刪除這個提醒</button>
+  </div>
+</div>
+
+<div class="sheet center-sheet" id="remPop" hidden>
+  <div class="sheet-box rem-pop">
+    <div class="rem-ic" id="remPopIc">⏰</div>
+    <h2 id="remPopTitle"></h2>
+    <p class="big-text" id="remPopNote"></p>
+    <button class="btn primary huge" id="remDone" type="button" data-en="✅ Done">✅ 做好了</button>
+    <button class="btn wide" id="remSnooze" type="button" data-en="⏰ Remind me in 10 minutes">⏰ 10 分鐘後再提醒我</button>
+    <button class="link-btn" id="remReplay" type="button" data-en="🔊 Hear it again">🔊 再聽一次</button>
+    <button class="link-btn" id="remSkip" type="button" data-en="Not today">今天不用了</button>
+  </div>
+</div>
+
+<button class="stop-speak" id="stopSpeak" type="button" data-en="🔇 Stop reading">🔇 停止朗讀</button>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
