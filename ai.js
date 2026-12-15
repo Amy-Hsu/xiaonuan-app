@@ -72,11 +72,16 @@ export async function explainError(err, lang = 'zh') {
   let sdk = null;
   try { sdk = await loadSdk(); } catch { /* SDK 都載入不了，表示沒有網路 */ }
   if (!sdk) return { msg: L('現在連不上網路，小暖先用離線的方式陪您。', 'Can\'t reach the internet. Using offline mode for now.') };
+  // 帳戶沒有額度：新版 API 回 402（PaymentRequiredError），舊版回 400 加上 "credit balance is too low"
+  if ((sdk.PaymentRequiredError && err instanceof sdk.PaymentRequiredError) || err?.status === 402 || /credit balance/i.test(err?.message || '')) {
+    return { msg: L('Claude 帳戶的額度用完了（或還沒儲值），請家人到 platform.claude.com 的 Billing 儲值。小暖先用離線的方式陪您。', 'The Claude account has no credit. Please add credits under Billing at platform.claude.com. Using offline mode for now.') };
+  }
   if (err instanceof sdk.AuthenticationError) return { msg: L('API 金鑰好像不對，請家人在「設定」裡檢查一下。', 'The API key seems wrong. Please check it in Settings.') };
   if (err instanceof sdk.PermissionDeniedError) return { msg: L('這個 API 金鑰沒有權限，請家人在「設定」裡檢查一下。', 'This API key doesn\'t have permission. Please check it in Settings.') };
   if (err instanceof sdk.RateLimitError) return { msg: L('問得太快了，請過一會兒再試。', 'Too many requests. Please try again shortly.') };
   if (err instanceof sdk.APIConnectionError) return { msg: L('網路不太好，小暖先用離線的方式陪您。', 'The connection is poor. Using offline mode for now.') };
   if (err instanceof sdk.BadRequestError) return { msg: L('請求出了點問題，可以請家人看看設定裡的模型。', 'The request was rejected. Please check the model in Settings.') + ` (${err.message || 400})` };
+  if (sdk.NotFoundError && err instanceof sdk.NotFoundError) return { msg: L('找不到設定裡的模型，請家人在「設定」換一個模型試試。', 'The model in Settings wasn\'t found. Please pick another model in Settings.') };
   if (err instanceof sdk.APIError) return { msg: L('伺服器暫時有點忙，請稍後再試。', 'The server is busy. Please try again later.') };
   return { msg: L('出了點小問題，小暖先用離線的方式陪您。', 'Something went wrong. Using offline mode for now.') };
 }
