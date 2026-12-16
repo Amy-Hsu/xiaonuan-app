@@ -1787,8 +1787,8 @@ function updateNet() {
 window.addEventListener('online', updateNet);
 window.addEventListener('offline', updateNet);
 $('#netBadge').onclick = () => toast(navigator.onLine
-  ? (S.apiKey ? L('有網路：小暖可以自由聊天、講新聞。', 'Online: Xiao Nuan can chat freely and read the news.') : L('有網路。家人填好 API 金鑰後，小暖還能自由聊天、講新聞。', 'Online. Add a Claude API key in Settings for free chat and news.'))
-  : L('沒有網路：笑話、故事、答題、三餐、音樂照樣能用。', 'Offline: jokes, stories, brain games, meals and music still work.'), 4500);
+  ? (S.apiKey ? L('有網路：小暖什麼話題都能聊，也能講新聞。', 'Online: Xiao Nuan can talk about anything and read the news.') : L('有網路。家人填好 API 金鑰後，小暖聊天會更聰明，還能講新聞。', 'Online. A Claude API key in Settings makes the chat smarter and adds the news.'))
+  : L('沒有網路：聊天、笑話、故事、答題、三餐、音樂照樣能用。', 'Offline: chat, jokes, stories, brain games, meals and music still work.'), 4500);
 let deferredInstall = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; $('#installBtn').hidden = false; });
 $('#installBtn').onclick = async () => {

@@ -1,5 +1,5 @@
 // 小暖陪伴 — 離線快取。改了程式以後，把 CACHE 的版本號加一。
-const CACHE = 'xiaonuan-v4';
+const CACHE = 'xiaonuan-v5';
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './ai.js', './content.js', './content-en.js', './firstaid.js', './guide.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',

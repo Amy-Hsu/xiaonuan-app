@@ -33,6 +33,7 @@ export const GUIDE = {
               },
               {
                 tips: [
+                  '聊天不用錢，什麼都不用填就能聊。',
                   '下面有快捷按鈕：講個笑話、今天天氣、考考我、我吃了。',
                   '每句回答下面的「🔊 再聽一遍」，可以再聽一次。',
                   '跟小暖說吃了什麼，例如「我中午吃了牛肉麵」，會自動記到「記三餐」。',
@@ -211,7 +212,7 @@ export const GUIDE = {
                 '「🎤 點我說話」不能用：說話通常要有網路，手機問麥克風時要點「允許」。也可以用鍵盤上的 🎤。',
                 '提醒沒有跳出來：小暖要開著才會提醒。請家人用手機的行事曆或時鐘鬧鐘。',
                 '天氣找不到城市：換個寫法試試，例如加「市」，或寫英文名字。',
-                '新聞或編新故事說要金鑰：沒有金鑰時就是這樣，其他功能照常能用。',
+                '新聞或編新故事說要金鑰：沒有金鑰時就是這樣，聊天和其他功能照常能用。',
                 '看起來沒有更新：連著網路，把小暖關掉再打開，有時要兩次。',
               ],
             }],
@@ -265,7 +266,7 @@ export const GUIDE = {
               {
                 tips: [
                   '口音可以選國語（台灣）、粵語（香港）或普通話（大陸）。',
-                  '「Claude API 金鑰」可以不填。',
+                  '「Claude API 金鑰」可以不填，不填也能聊天。',
                 ],
               },
             ],
@@ -275,8 +276,11 @@ export const GUIDE = {
             parts: [{
               tips: [
                 '不用。小暖是免費的，不用下載 App、不用註冊、不用密碼。',
-                '不用訂閱 Claude。什麼都不填，聊天、笑話、動動腦、故事、三餐、天氣、音樂、提醒、家人的聲音和緊急求助都能用。',
-                '只有自由聊天、聽新聞和編新故事，要在設定填「Claude API 金鑰」。這是按用量付費的，跟 Claude 的月費方案是兩回事，不用也沒關係。',
+                '聊天不用錢。什麼都不填，小暖也會陪您聊三餐、身體和心情，有急事時會馬上請您打電話求救。',
+                '不用訂閱 Claude。笑話、動動腦、故事、三餐、天氣、音樂、提醒、家人的聲音和緊急求助，也都免費。',
+                '家人想讓小暖更聰明，什麼話題都聽得懂，還能聽新聞、編新故事，可以在設定填「Claude API 金鑰」。',
+                '金鑰要先儲值，按用量付費，跟 Claude 的月費方案是兩回事。不填也完全沒關係。',
+                '用金鑰的話，設定裡的「模型」選「Claude Haiku 5.5」最省錢。',
               ],
             }],
           },
@@ -326,6 +330,7 @@ export const GUIDE = {
               },
               {
                 tips: [
+                  'Chatting is free. Nothing needs to be set up.',
                   'Quick buttons at the bottom: A joke, Weather, Quiz me, I ate.',
                   '"🔊 Hear again" under each answer plays it again.',
                   'Tell Xiao Nuan what you ate, like "For lunch I had noodles", and it goes into the meal diary.',
@@ -504,7 +509,7 @@ export const GUIDE = {
                 '"🎤 Tap to talk" doesn\'t work: talking usually needs internet. Tap "Allow" when the phone asks about the microphone, or use the 🎤 key on the keyboard.',
                 'A reminder didn\'t pop up: Xiao Nuan must be open. Use the phone\'s calendar or Clock alarms.',
                 'The weather can\'t find the city: try another spelling, such as the English name.',
-                'News or new stories ask for a key: that\'s normal without a key. Everything else still works.',
+                'News or new stories ask for a key: that\'s normal without a key. Chat and everything else still work.',
                 'It looks out of date: open it again while online. Sometimes it takes two opens.',
               ],
             }],
@@ -558,7 +563,7 @@ export const GUIDE = {
               {
                 tips: [
                   'The Chinese accent can be Taiwan Mandarin, Cantonese or mainland Mandarin.',
-                  'The Claude API key is optional.',
+                  'The Claude API key is optional. Chat works without it.',
                 ],
               },
             ],
@@ -568,8 +573,11 @@ export const GUIDE = {
             parts: [{
               tips: [
                 'No. Xiao Nuan is free: no app store, no sign-up, no password.',
-                'No Claude subscription is needed. With nothing filled in, chat, jokes, brain games, stories, meals, weather, music, reminders, family voices and emergency help all work.',
-                'Only free conversation, news and new stories need a Claude API key in Settings. It\'s pay-as-you-go and separate from Claude\'s monthly plans. It\'s fine to skip it.',
+                'Chatting is free. With nothing filled in, Xiao Nuan still chats about meals, health and feelings, and in an emergency tells you right away to call for help.',
+                'No Claude subscription is needed. Jokes, brain games, stories, meals, weather, music, reminders, family voices and emergency help are free too.',
+                'To make Xiao Nuan smarter, so it understands any topic and can also read the news and make up new stories, family can add a Claude API key in Settings.',
+                'A key needs prepaid credit and is pay-as-you-go. It is separate from Claude\'s monthly plans. It is fine to skip it.',
+                'With a key, choosing "Claude Haiku 5.5" under "Model" in Settings costs the least.',
               ],
             }],
           },
