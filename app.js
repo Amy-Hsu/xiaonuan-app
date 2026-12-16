@@ -2,6 +2,7 @@
 import * as ZH from './content.js';
 import * as EN from './content-en.js';
 import * as FA from './firstaid.js';
+import * as GD from './guide.js';
 import { aiChat, aiNews, aiStory, explainError } from './ai.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -285,6 +286,7 @@ const TITLES = {
   home: ['小暖陪伴', 'Xiao Nuan'], chat: ['跟小暖聊天', 'Chat'], joke: ['講笑話', 'Jokes'], quiz: ['動動腦', 'Brain games'],
   story: ['聽故事', 'Stories'], meals: ['記三餐', 'Meals'], weather: ['看天氣', 'Weather'], news: ['聽新聞', 'News'],
   music: ['聽音樂', 'Music'], settings: ['設定', 'Settings'], remind: ['提醒', 'Reminders'], sos: ['緊急求助', 'Emergency help'], voices: ['家人的聲音', 'Family voices'],
+  help: ['使用說明', 'How to use'],
 };
 const enter = {};
 let current = '';
@@ -399,6 +401,8 @@ const INTENTS = [
   ['remind', /(提醒|[闹鬧][钟鐘]|吃[药藥]的?[时時][间間])|remind|alarm/i],
   ['voices', /(家人的[声聲]音|[录錄]音|[听聽]家人|客家[话話]|客語|客语)|recording|family voice|hakka/i],
   ['scam', /([汇匯]款|[转轉][账帳賬]|[验驗][证證]碼|[验驗][证證]码|[银銀]行卡|提款卡|中[奖獎]|公安局|警察局|法院|保[证證]金|安全[账帳]|[冻凍][结結])|wire money|gift card|verification code|bank card|you won/i],
+  // 只認問小暖本身怎麼用的話；「這個藥怎麼用」不算
+  ['help', /(使用[说說]明|小暖(?:要|該|该)?怎[么麼](?:用|操作)|怎[么麼](?:用|操作)小暖|(?:[这這]個|app|App|APP)怎[么麼](?:用|操作)|不[会會]用(?:小暖|[这這]個|app|App|APP)|不[会會]用[了啊呀耶呢]?[。！？!?]?$)|how (?:do i|to) use (?:this|the app|xiao nuan)|instructions|user guide|don'?t know how to use (?:this|the app|it)/i],
   ['joke', /(笑[话話]|逗我|[开開]心一下|好笑|[乐樂]一[乐樂])|joke|funny/i],
   ['story', /故事|story/i],
   ['quiz', /([考]考我|出[题題]|答[题題]|[动動][脑腦]|算[术術]|做[题題]|[谜謎]语|[谜謎]語|[脑腦]筋急[转轉][弯彎]|猜[谜謎])|quiz|riddle|puzzle|brain/i],
@@ -426,6 +430,7 @@ function actionsFor(intent) {
     meal: [{ t: L('🍚 看三餐紀錄', '🍚 Meal diary'), h: '#/meals' }], unwell: familyAct(), lonely: familyAct(),
     remind: [{ t: L('⏰ 看提醒', '⏰ Reminders'), h: '#/remind' }],
     voices: [{ t: L('🎙️ 家人的聲音', '🎙️ Family voices'), h: '#/voices' }],
+    help: [{ t: L('❓ 看使用說明', '❓ How to use'), h: '#/help' }],
   };
   return map[intent];
 }
@@ -449,6 +454,7 @@ function offlineReply(text, intent, meal) {
     case 'remind': return { t: L('好的，我們去看看今天的提醒。吃藥、熱敷眼睛、散步，小暖都會提醒您。', 'Okay, let\'s look at today\'s reminders. I can remind you about medicine, eye compresses, walks and more.'), act: [{ t: L('⏰ 看提醒', '⏰ Reminders'), h: '#/remind' }] };
     case 'scam':
       return { t: L('要小心！凡是打電話或在網路上叫您轉帳、匯款、說驗證碼，或者說您中獎了、說家人出事要錢的，十之八九是詐騙。先把電話掛掉，跟家人商量了再說。', 'Be careful! Anyone who calls or messages asking you to transfer money, buy gift cards, read out a code, or says you won a prize or that family is in trouble and needs money is almost certainly a scammer. Hang up first and talk to your family.'), act: familyAct() };
+    case 'help': return { t: L('別擔心，我們一起看看使用說明。點一個題目就會打開，還可以請我念給您聽。', 'Don\'t worry, let\'s look at the guide together. Tap a topic to open it, and I can read it to you.'), act: actionsFor('help') };
     case 'joke': return { t: L('好呀，給您講個笑話：\n', 'Sure, here\'s a joke:\n') + nextJoke(), act: actionsFor('joke') };
     case 'story': return { t: L('好呀，我們去聽故事吧！您想聽哪一個？', 'Sure, let\'s go listen to a story! Which one would you like?'), act: actionsFor('story') };
     case 'quiz': return { t: L('好呀！我們來動動腦，答對了我就講個笑話給您聽。', 'Sure! Let\'s play a brain game. Get it right and I\'ll tell you a joke.'), act: actionsFor('quiz') };
@@ -1738,6 +1744,37 @@ $('#sosAid').onclick = (e) => {
   if (!b) return;
   const a = FA.FIRST_AID[isEn() ? 'en' : 'zh'].find((x) => x.id === b.dataset.read);
   speak([a.title + L('。', '.'), ...a.signs, L('要怎麼做：', 'What to do:'), ...a.steps, L('注意：', 'Important:'), ...a.dont].join(L('', ' ')));
+};
+
+/* ================= 使用說明（不需要網路） ================= */
+const guide = () => GD.GUIDE[isEn() ? 'en' : 'zh'];
+const guideSections = () => guide().groups.flatMap((g) => g.sections);
+const guideList = (tag, items) => (items?.length ? `<${tag}>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</${tag}>` : '');
+enter.help = (arg) => {
+  const g = guide();
+  $('#helpIntro').textContent = g.intro;
+  $('#helpList').innerHTML = g.groups.map((grp) => `<h2 class="sub">${esc(grp.title)}</h2>` + grp.sections.map((s) => `<details class="aid" id="help-${s.id}"><summary><span>${s.icon}</span>${esc(s.title)}</summary><div class="body">`
+    + s.parts.map((p) => (p.h ? `<h4>${esc(p.h)}</h4>` : '') + guideList('ol', p.steps) + guideList('ul', p.tips)).join('')
+    + `<div class="row help-acts"><button class="btn" type="button" data-read="${s.id}">${L('🔊 讀給我聽', '🔊 Read it to me')}</button>`
+    + (s.go ? `<a class="btn primary" href="${s.go}">${L('👉 打開看看', '👉 Open it')}</a>` : '') + '</div></div></details>').join('')).join('');
+  // #/help/remind 這樣的網址，直接打開那一段
+  const d = arg && document.getElementById('help-' + arg);
+  if (d) {
+    d.open = true;
+    requestAnimationFrame(() => window.scrollTo(0, d.getBoundingClientRect().top + window.scrollY - $('.topbar').offsetHeight - 12));
+  }
+};
+$('#helpList').onclick = (e) => {
+  const b = e.target.closest('[data-read]');
+  if (!b) return;
+  const s = guideSections().find((x) => x.id === b.dataset.read);
+  if (!s) return;
+  const lines = [s.title + L('。', '.')];
+  for (const p of s.parts) {
+    if (p.h) lines.push(p.h + L('：', ':'));
+    lines.push(...(p.steps || []), ...(p.tips || []));
+  }
+  speak(lines.join(L('', ' ')));
 };
 
 /* ================= 網路狀態、安裝 ================= */

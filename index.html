@@ -50,6 +50,7 @@
       <a class="tile t-music" href="#/music"><span class="ic">🎵</span><span data-en="Music">聽音樂</span></a>
       <a class="tile t-remind" href="#/remind"><span class="ic">⏰</span><span data-en="Reminders">提醒</span></a>
       <a class="tile t-voice" href="#/voices"><span class="ic">🎙️</span><span data-en="Family voices">家人的聲音</span></a>
+      <a class="tile t-help" href="#/help"><span class="ic">❓</span><span data-en="How to use">使用說明</span></a>
     </nav>
     <a class="sos-btn" href="#/sos" data-en="🆘 Emergency help">🆘 緊急求助</a>
     <button class="btn wide" id="installBtn" hidden type="button" data-en="📲 Install on this phone">📲 安裝到手機桌面</button>
@@ -237,6 +238,12 @@
     <p class="muted" id="sosDisclaimer"></p>
   </section>
 
+  <!-- 使用說明 How to use -->
+  <section id="view-help" class="view" hidden>
+    <p class="help-intro" id="helpIntro"></p>
+    <div id="helpList"></div>
+  </section>
+
   <!-- 設定 Settings -->
   <section id="view-settings" class="view" hidden>
     <form id="setForm" class="settings">
@@ -296,6 +303,7 @@
       <p data-en="<b>iPhone:</b> open this page in Safari → tap the Share button → choose “Add to Home Screen”."><b>iPhone：</b>用 Safari 打開這個網頁 → 點下面的「分享」按鈕 → 選「加入主畫面」。</p>
       <p data-en="<b>Android:</b> open this page in Chrome → tap “⋮” at the top right → choose “Install app” or “Add to Home screen”."><b>Android 手機：</b>用 Chrome 打開這個網頁 → 點右上角「⋮」 → 選「安裝應用程式」或「加到主畫面」。</p>
       <p data-en="After installing, open it once while online. After that it also works without internet.">裝好以後，第一次請連著網路打開一次，以後沒有網路也能用。</p>
+      <a class="btn wide" href="#/help" data-en="❓ Full guide: how to use Xiao Nuan">❓ 完整的使用說明</a>
     </div>
   </section>
 </main>

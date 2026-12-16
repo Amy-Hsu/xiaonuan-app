@@ -1,7 +1,7 @@
 // 小暖陪伴 — 離線快取。改了程式以後，把 CACHE 的版本號加一。
-const CACHE = 'xiaonuan-v3';
+const CACHE = 'xiaonuan-v4';
 const ASSETS = [
-  './', './index.html', './style.css', './app.js', './ai.js', './content.js', './content-en.js', './firstaid.js',
+  './', './index.html', './style.css', './app.js', './ai.js', './content.js', './content-en.js', './firstaid.js', './guide.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './vendor/anthropic-sdk-1.13.0.mjs',
 ];
@@ -10,10 +10,11 @@ self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 
+// 只刪小暖自己的舊快取。同一個網站（amy-hsu.github.io）上還有別的 App（例如 Piano Coach），它們的快取不能動。
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('xiaonuan-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
