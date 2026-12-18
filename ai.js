@@ -1,7 +1,7 @@
-// 小暖陪伴 — 連網的聰明功能（Claude）：聊天、新聞、編新故事。
-// 官方 Anthropic TypeScript SDK 的瀏覽器打包版放在 vendor/ 裡，只有連網時才載入。
+// 小暖陪伴 — 連網的聰明功能：聊天、新聞、編新故事。
+// 官方 TypeScript SDK 的瀏覽器打包版放在 vendor/ 裡，只有連網時才載入。
 
-const SDK_PATH = './vendor/anthropic-sdk-1.13.0.mjs';
+const SDK_PATH = './vendor/ai-sdk-1.13.0.mjs';
 let sdkPromise = null;
 function loadSdk() {
   if (!sdkPromise) sdkPromise = import(SDK_PATH).catch((e) => { sdkPromise = null; throw e; });
@@ -12,7 +12,7 @@ const FALLBACK_MODELS = new Set(['claude-opus-5-5', 'claude-sonnet-5-5']);
 const isEn = (s) => s.lang === 'en';
 
 function webSearchTool(model, maxUses) {
-  // Haiku 5.5 只支援基本版網路搜尋
+  // 最省錢的模型只支援基本版網路搜尋
   const type = model.startsWith('claude-haiku') ? 'web_search_20250305' : 'web_search_20260209';
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const tool = { type, name: 'web_search', max_uses: maxUses };
@@ -29,10 +29,10 @@ function answerText(blocks) {
   return text.replace(/[*#`]/g, '').replace(/\n{3,}/g, '\n\n').trim();
 }
 
-/** 呼叫 Claude（串流）。onText 收到目前為止的全部文字。回傳 { text, refused } */
+/** 呼叫 AI（串流）。onText 收到目前為止的全部文字。回傳 { text, refused } */
 async function ask({ settings, system, messages, webSearch = 0, effort = 'low', onText }) {
-  const { default: Anthropic } = await loadSdk();
-  const client = new Anthropic({ apiKey: settings.apiKey.trim(), dangerouslyAllowBrowser: true, maxRetries: 2 });
+  const { default: AiClient } = await loadSdk();
+  const client = new AiClient({ apiKey: settings.apiKey.trim(), dangerouslyAllowBrowser: true, maxRetries: 2 });
   const model = settings.model || 'claude-opus-5-5';
   const params = {
     model,
@@ -74,7 +74,7 @@ export async function explainError(err, lang = 'zh') {
   if (!sdk) return { msg: L('現在連不上網路，小暖先用離線的方式陪您。', 'Can\'t reach the internet. Using offline mode for now.') };
   // 帳戶沒有額度：新版 API 回 402（PaymentRequiredError），舊版回 400 加上 "credit balance is too low"
   if ((sdk.PaymentRequiredError && err instanceof sdk.PaymentRequiredError) || err?.status === 402 || /credit balance/i.test(err?.message || '')) {
-    return { msg: L('Claude 帳戶的額度用完了（或還沒儲值），請家人到 platform.claude.com 的 Billing 儲值。小暖先用離線的方式陪您。', 'The Claude account has no credit. Please add credits under Billing at platform.claude.com. Using offline mode for now.') };
+    return { msg: L('API 金鑰的額度用完了（或還沒儲值），請家人到申請金鑰的網站儲值。小暖先用離線的方式陪您。', 'The API key has no credit left. Please ask family to add credit on the website where the key was made. Using offline mode for now.') };
   }
   if (err instanceof sdk.AuthenticationError) return { msg: L('API 金鑰好像不對，請家人在「設定」裡檢查一下。', 'The API key seems wrong. Please check it in Settings.') };
   if (err instanceof sdk.PermissionDeniedError) return { msg: L('這個 API 金鑰沒有權限，請家人在「設定」裡檢查一下。', 'This API key doesn\'t have permission. Please check it in Settings.') };

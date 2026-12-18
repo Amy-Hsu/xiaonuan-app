@@ -1,9 +1,9 @@
 // 小暖陪伴 — 離線快取。改了程式以後，把 CACHE 的版本號加一。
-const CACHE = 'xiaonuan-v5';
+const CACHE = 'xiaonuan-v6';
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './ai.js', './content.js', './content-en.js', './firstaid.js', './guide.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './vendor/anthropic-sdk-1.13.0.mjs',
+  './vendor/ai-sdk-1.13.0.mjs',
 ];
 
 self.addEventListener('install', (e) => {
@@ -19,7 +19,7 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// 先用快取（打開快、沒網路也能用），同時在背景更新；Claude 和天氣的請求直接走網路
+// 先用快取（打開快、沒網路也能用），同時在背景更新；聰明聊天和天氣的請求直接走網路
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;

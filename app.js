@@ -596,7 +596,7 @@ function openStory(s) {
 $('#storyRepeat').onclick = () => curStory && speak(storySpeech(curStory));
 $('#storyTalk').onclick = () => { if (curStory) { pendingBot = curStory.ask; location.hash = '#/chat'; } };
 $('#storyNew').onclick = async () => {
-  if (!S.apiKey) { toast(L('編新故事要請家人在「設定」裡填好 API 金鑰。', 'New stories need a Claude API key in Settings.'), 4500); return; }
+  if (!S.apiKey) { toast(L('編新故事要請家人在「設定」裡填好 API 金鑰。', 'New stories need an API key in Settings.'), 4500); return; }
   if (!navigator.onLine) { toast(L('編新故事需要網路。', 'New stories need internet.')); return; }
   const b = $('#storyNew');
   const label = b.textContent;
@@ -1098,7 +1098,7 @@ function renderNews() {
     $('#newsSpeak').hidden = false;
   } else {
     $('#newsList').innerHTML = '';
-    $('#newsNote').textContent = S.apiKey ? L('點下面的按鈕，小暖去網路上找今天的新聞。', 'Tap the button below and Xiao Nuan will find today\'s news.') : L('聽新聞需要網路，還要請家人在「設定」裡填好 API 金鑰。', 'News needs internet and a Claude API key in Settings.');
+    $('#newsNote').textContent = S.apiKey ? L('點下面的按鈕，小暖去網路上找今天的新聞。', 'Tap the button below and Xiao Nuan will find today\'s news.') : L('聽新聞需要網路，還要請家人在「設定」裡填好 API 金鑰。', 'News needs internet and an API key in Settings.');
     $('#newsSpeak').hidden = true;
   }
 }
@@ -1115,7 +1115,7 @@ $('#newsList').onclick = (e) => {
   if (it) speak(`${it.title}${L('。', '. ')}${it.text}`);
 };
 $('#newsGet').onclick = async () => {
-  if (!S.apiKey) { toast(L('請家人先在「設定」裡填好 API 金鑰。', 'Please add a Claude API key in Settings first.'), 4500); return; }
+  if (!S.apiKey) { toast(L('請家人先在「設定」裡填好 API 金鑰。', 'Please add an API key in Settings first.'), 4500); return; }
   if (!navigator.onLine) { toast(L('現在沒有網路。', 'No internet right now.')); return; }
   const b = $('#newsGet');
   const label = b.textContent;
@@ -1787,7 +1787,7 @@ function updateNet() {
 window.addEventListener('online', updateNet);
 window.addEventListener('offline', updateNet);
 $('#netBadge').onclick = () => toast(navigator.onLine
-  ? (S.apiKey ? L('有網路：小暖什麼話題都能聊，也能講新聞。', 'Online: Xiao Nuan can talk about anything and read the news.') : L('有網路。家人填好 API 金鑰後，小暖聊天會更聰明，還能講新聞。', 'Online. A Claude API key in Settings makes the chat smarter and adds the news.'))
+  ? (S.apiKey ? L('有網路：小暖什麼話題都能聊，也能講新聞。', 'Online: Xiao Nuan can talk about anything and read the news.') : L('有網路。家人填好 API 金鑰後，小暖聊天會更聰明，還能講新聞。', 'Online. An API key in Settings makes the chat smarter and adds the news.'))
   : L('沒有網路：聊天、笑話、故事、答題、三餐、音樂照樣能用。', 'Offline: chat, jokes, stories, brain games, meals and music still work.'), 4500);
 let deferredInstall = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; $('#installBtn').hidden = false; });

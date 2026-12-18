@@ -266,7 +266,7 @@ export const GUIDE = {
               {
                 tips: [
                   '口音可以選國語（台灣）、粵語（香港）或普通話（大陸）。',
-                  '「Claude API 金鑰」可以不填，不填也能聊天。',
+                  '「API 金鑰」可以不填，不填也能聊天。',
                 ],
               },
             ],
@@ -277,10 +277,10 @@ export const GUIDE = {
               tips: [
                 '不用。小暖是免費的，不用下載 App、不用註冊、不用密碼。',
                 '聊天不用錢。什麼都不填，小暖也會陪您聊三餐、身體和心情，有急事時會馬上請您打電話求救。',
-                '不用訂閱 Claude。笑話、動動腦、故事、三餐、天氣、音樂、提醒、家人的聲音和緊急求助，也都免費。',
-                '家人想讓小暖更聰明，什麼話題都聽得懂，還能聽新聞、編新故事，可以在設定填「Claude API 金鑰」。',
-                '金鑰要先儲值，按用量付費，跟 Claude 的月費方案是兩回事。不填也完全沒關係。',
-                '用金鑰的話，設定裡的「模型」選「Claude Haiku 5.5」最省錢。',
+                '不用訂閱任何付費方案。笑話、動動腦、故事、三餐、天氣、音樂、提醒、家人的聲音和緊急求助，也都免費。',
+                '家人想讓小暖更聰明，什麼話題都聽得懂，還能聽新聞、編新故事，可以在設定填「API 金鑰」。',
+                '金鑰要先儲值，按用量付費，跟 AI 聊天 App 的月費方案是兩回事。不填也完全沒關係。',
+                '用金鑰的話，設定裡的「模型」選「最省錢」就好。',
               ],
             }],
           },
@@ -290,7 +290,7 @@ export const GUIDE = {
               tips: [
                 '設定、聊天紀錄、三餐、提醒、音樂和錄音，都只存在這支手機裡。',
                 '查天氣時，會把城市名稱傳給免費的天氣服務。',
-                '有填金鑰時，聊天內容會傳給 Claude 來回答。',
+                '有填金鑰時，聊天內容會傳到網路上的 AI 服務來回答。',
               ],
             }],
           },
@@ -381,7 +381,7 @@ export const GUIDE = {
               {
                 tips: [
                   '"🔊 Hear it again" reads it again. "📚 Pick another story" goes back to the list.',
-                  '"✨ Ask Xiao Nuan for a new story" needs internet and a Claude API key in Settings.',
+                  '"✨ Ask Xiao Nuan for a new story" needs internet and an API key in Settings.',
                 ],
               },
             ],
@@ -419,7 +419,7 @@ export const GUIDE = {
             id: 'news', icon: '📰', title: 'News', go: '#/news',
             parts: [{
               tips: [
-                'Needs internet and a Claude API key in Settings.',
+                'Needs internet and an API key in Settings.',
                 'Tap "📰 Get today\'s news" and Xiao Nuan finds five stories and reads them to you.',
                 '"🔊 Read this one" reads one story. "🔊 Read all of it" reads them all.',
               ],
@@ -563,7 +563,7 @@ export const GUIDE = {
               {
                 tips: [
                   'The Chinese accent can be Taiwan Mandarin, Cantonese or mainland Mandarin.',
-                  'The Claude API key is optional. Chat works without it.',
+                  'The API key is optional. Chat works without it.',
                 ],
               },
             ],
@@ -574,10 +574,10 @@ export const GUIDE = {
               tips: [
                 'No. Xiao Nuan is free: no app store, no sign-up, no password.',
                 'Chatting is free. With nothing filled in, Xiao Nuan still chats about meals, health and feelings, and in an emergency tells you right away to call for help.',
-                'No Claude subscription is needed. Jokes, brain games, stories, meals, weather, music, reminders, family voices and emergency help are free too.',
-                'To make Xiao Nuan smarter, so it understands any topic and can also read the news and make up new stories, family can add a Claude API key in Settings.',
-                'A key needs prepaid credit and is pay-as-you-go. It is separate from Claude\'s monthly plans. It is fine to skip it.',
-                'With a key, choosing "Claude Haiku 5.5" under "Model" in Settings costs the least.',
+                'No subscription is needed. Jokes, brain games, stories, meals, weather, music, reminders, family voices and emergency help are free too.',
+                'To make Xiao Nuan smarter, so it understands any topic and can also read the news and make up new stories, family can add an API key in Settings.',
+                'A key needs prepaid credit and is pay-as-you-go. It is separate from the monthly plans of AI chat apps. It is fine to skip it.',
+                'With a key, choosing "Cheapest" under "Model" in Settings costs the least.',
               ],
             }],
           },
@@ -587,7 +587,7 @@ export const GUIDE = {
               tips: [
                 'Settings, chat history, meals, reminders, music and recordings stay on this phone only.',
                 'Checking the weather sends the city name to a free weather service.',
-                'With a key, the chat goes to Claude to get an answer.',
+                'With a key, the chat goes to an online AI service to get an answer.',
               ],
             }],
           },
