@@ -1,9 +1,9 @@
 // 小暖陪伴 — 離線快取。改了程式以後，把 CACHE 的版本號加一。
-const CACHE = 'xiaonuan-v8';
+const CACHE = 'xiaonuan-v9';
 // 網路上的小暖上了鎖（build-locked.sh 會把下面改成 true）：那裡的 index.html 是輸入家裡密碼的畫面，
 // 小暖自己的程式都加密放在它裡面，所以只快取公開的檔案。在這台 Mac 上試的時候沒有鎖，就照舊快取全部。
 const LOCKED = true;
-const APP_FILES = ['./style.css', './app.js', './ai.js', './content.js', './content-en.js', './firstaid.js', './guide.js'];
+const APP_FILES = ['./style.css', './app.js', './ai.js', './content.js', './content-en.js', './firstaid.js', './guide.js', './smart.js', './know.js', './hant.js'];
 const ASSETS = [
   './', './index.html', ...(LOCKED ? [] : APP_FILES),
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
